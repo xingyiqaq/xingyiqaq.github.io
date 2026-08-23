@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xingyiqaq — 开发者主页</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Inter','PingFang SC','Microsoft YaHei',sans-serif;color:#e0e0e0;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(1000px 600px at 20% 10%, rgba(108,92,231,0.18) 0%, transparent 60%),
+    radial-gradient(1200px 800px at 85% 90%, rgba(0,210,211,0.12) 0%, transparent 55%),
+    radial-gradient(700px 500px at 50% 50%, rgba(162,155,254,0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a12 0%, #16213e 50%, #0f3460 100%);
+  background-attachment:fixed;
+}
+
+/* 粒子背景 */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.particle{position:absolute;border-radius:50%;opacity:0.3;animation:float linear infinite}
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(0deg)}
+  100%{transform:translateY(-100px) rotate(720deg)}
+}
+
+/* Hero Section */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:40px 20px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:20px;
+  background:rgba(108,92,231,0.15);border:1px solid rgba(108,92,231,0.3);
+  font-size:13px;color:#a29bfe;margin-bottom:28px;
+  backdrop-filter:blur(10px);
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#00d2d3;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.hero h1{
+  font-size:clamp(36px,6vw,72px);font-weight:700;
+  background:linear-gradient(135deg,#6c5ce7 0%,#a29bfe 40%,#00d2d3 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1.2;margin-bottom:16px;
+}
+.hero-subtitle{font-size:clamp(16px,2vw,22px);color:#b0b0c0;max-width:600px;line-height:1.6;margin-bottom:40px}
+
+.hero-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.hero-links a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:12px;text-decoration:none;
+  font-size:15px;font-weight:500;transition:all 0.3s ease;
+  backdrop-filter:blur(10px);
+}
+.btn-primary{
+  background:linear-gradient(135deg,#6c5ce7,#a29bfe);color:#fff;
+  border:1px solid rgba(108,92,231,0.5);
+  box-shadow:0 4px 20px rgba(108,92,231,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,92,231,0.5)}
+.btn-secondary{
+  background:rgba(255,255,255,0.05);color:#e0e0e0;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px)}
+
+/* Section */
+section{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:80px 20px}
+.section-title{
+  font-size:28px;font-weight:600;margin-bottom:12px;
+  background:linear-gradient(135deg,#e0e0e0,#a29bfe);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-desc{color:#8a8a9a;font-size:15px;margin-bottom:40px;line-height:1.6}
+
+/* Projects Grid */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.projects-grid{grid-template-columns:1fr}}
+
+.project-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;padding:28px;
+  transition:all 0.3s ease;backdrop-filter:blur(10px);
+}
+.project-card:hover{
+  background:rgba(255,255,255,0.06);
+  border-color:rgba(108,92,231,0.3);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(108,92,231,0.15);
+}
+.project-icon{font-size:36px;margin-bottom:16px;display:block}
+.project-card h3{font-size:18px;font-weight:600;color:#f0f0f0;margin-bottom:8px}
+.project-card p{color:#8a8a9a;font-size:14px;line-height:1.6;margin-bottom:16px}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.project-tags span{
+  padding:4px 10px;border-radius:6px;font-size:12px;
+  background:rgba(108,92,231,0.12);color:#a29bfe;
+  border:1px solid rgba(108,92,231,0.2);
+}
+.project-links{display:flex;gap:10px}
+.project-links a{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 12px;border-radius:8px;text-decoration:none;
+  font-size:13px;transition:all 0.2s;
+}
+.link-primary{background:rgba(108,92,231,0.15);color:#a29bfe;border:1px solid rgba(108,92,231,0.2)}
+.link-primary:hover{background:rgba(108,92,231,0.25)}
+.link-secondary{background:rgba(255,255,255,0.05);color:#b0b0c0;border:1px solid rgba(255,255,255,0.1)}
+.link-secondary:hover{background:rgba(255,255,255,0.1)}
+
+/* Tech Stack */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.tech-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;padding:18px 14px;text-align:center;
+  transition:all 0.3s ease;
+}
+.tech-item:hover{
+  background:rgba(108,92,231,0.1);
+  border-color:rgba(108,92,231,0.3);
+  transform:translateY(-2px);
+}
+.tech-item .tech-icon{font-size:24px;margin-bottom:8px;display:block}
+.tech-item .tech-name{font-size:13px;color:#b0b0c0;font-weight:500}
+
+/* Footer */
+footer{
+  position:relative;z-index:1;
+  text-align:center;padding:40px 20px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  color:#6a6a7a;font-size:13px;
+}
+footer a{color:#a29bfe;text-decoration:none}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Open Source Developer</div>
+  <h1>xingyiqaq</h1>
+  <p class="hero-subtitle">热爱游戏、热爱代码，用技术让每一件事都更简单一点。</p>
+  <div class="hero-links">
+    <a href="https://github.com/xingyiqaq" target="_blank" class="btn-primary">🐙 GitHub</a>
+    <a href="https://github.com/xingyiqaq/MCpanel" target="_blank" class="btn-secondary">🎮 查看项目</a>
+  </div>
+</section>
+
+<!-- 重点项目 -->
+<section>
+  <h2 class="section-title">🚀 重点项目</h2>
+  <p class="section-desc">我投入最多心血的作品</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-icon">🎮</span>
+      <h3>MCpanel</h3>
+      <p>Minecraft 服务器 Web 管理面板，支持全量物品/实体中文显示，一键启动面板+服务端，内置指令生成器、实时日志、玩家统计。</p>
+      <div class="project-tags">
+        <span>Python</span><span>Web</span><span>Minecraft</span><span>RCON</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/xingyiqaq/MCpanel" target="_blank" class="link-primary">📂 代码</a>
+        <a href="/MCpanel/" target="_blank" class="link-secondary">🌐 在线演示</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">🔧</span>
+      <h3>KernelSU / GKI</h3>
+      <p>Android 内核补丁与构建工具，包含 KernelSU 集成、GKI 构建脚本及 SUSFS 内核模块支持。</p>
+      <div class="project-tags">
+        <span>C</span><span>Android</span><span>Kernel</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/xingyiqaq/GKI_KernelSU_SUSFS" target="_blank" class="link-primary">📂 代码</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">🐳</span>
+      <h3>Docker Rootless 安装</h3>
+      <p>为服务器环境打造的 Docker 无根用户安装方案，包含一键安装脚本与中文配置文档。</p>
+      <div class="project-tags">
+        <span>Docker</span><span>Linux</span><span>Shell</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/xingyiqaq" target="_blank" class="link-primary">📂 代码</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">🎨</span>
+      <h3>更多项目</h3>
+      <p>探索更多有趣的开源项目，涵盖游戏模组、工具脚本、自动化部署等领域。</p>
+      <div class="project-tags">
+        <span>Java</span><span>Python</span><span>Shell</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/xingyiqaq" target="_blank" class="link-primary">📂 全部项目</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 技术栈 -->
+<section>
+  <h2 class="section-title">🛠️ 技术栈</h2>
+  <p class="section-desc">日常使用的主要工具与技术</p>
+  <div class="tech-grid">
+    <div class="tech-item"><span class="tech-icon">🐍</span><span class="tech-name">Python</span></div>
+    <div class="tech-item"><span class="tech-icon">☕</span><span class="tech-name">Java</span></div>
+    <div class="tech-item"><span class="tech-icon">⚡</span><span class="tech-name">JavaScript</span></div>
+    <div class="tech-item"><span class="tech-icon">🐘</span><span class="tech-name">C</span></div>
+    <div class="tech-item"><span class="tech-icon">🐚</span><span class="tech-name">Shell</span></div>
+    <div class="tech-item"><span class="tech-icon">🐳</span><span class="tech-name">Docker</span></div>
+    <div class="tech-item"><span class="tech-icon">🏗️</span><span class="tech-name">Linux</span></div>
+    <div class="tech-item"><span class="tech-icon">🎮</span><span class="tech-name">Minecraft</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 xingyiqaq · 用 <a href="https://github.com/xingyiqaq/MCpanel">MCpanel</a> 构建</p>
+</footer>
+
+<script>
+// 浮动粒子背景
+(function(){
+  var container=document.getElementById('particles');
+  var colors=['#6c5ce7','#a29bfe','#00d2d3','#6c5ce7'];
+  for(var i=0;i<30;i++){
+    var p=document.createElement('div');
+    p.className='particle';
+    var size=Math.random()*6+2;
+    var left=Math.random()*100;
+    var duration=Math.random()*15+10;
+    var delay=Math.random()*10;
+    var color=colors[Math.floor(Math.random()*colors.length)];
+    p.style.width=size+'px';
+    p.style.height=size+'px';
+    p.style.left=left+'%';
+    p.style.background=color;
+    p.style.animationDuration=duration+'s';
+    p.style.animationDelay=(-delay)+'s';
+    p.style.opacity=(Math.random()*0.3+0.1).toFixed(2);
+    container.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
